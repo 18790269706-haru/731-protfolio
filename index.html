@@ -6,13 +6,11 @@
     <title>YYQ NEXUS | AI视觉设计师</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
-        /*========== RESET ========== */
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
             --bg-primary: #f4f3ef;
             --bg-secondary: #eae8e3;
-            --bg-panel: rgba(255,255,255,0.8);
             --bg-card: rgba(255,255,255,0.92);
             --text-primary: #111111;
             --text-secondary: #2b2b2b;
@@ -29,19 +27,16 @@
             --font-body: 'Noto Sans SC', 'Rajdhani', sans-serif;
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
 
         body {
             font-family: var(--font-body);
             background: var(--bg-primary);
             color: var(--text-primary);
             line-height: 1.6;
-            overflow-x: hidden;
-        }
+            overflow-x: hidden;}
 
-        /* ========== LOADING SCREEN ========== */
+        /* ========== LOADING ========== */
         .loading-screen {
             position: fixed;
             inset: 0;
@@ -51,7 +46,7 @@
             align-items: center;
             justify-content: center;
             z-index: 10000;
-            transition: opacity 0.8s ease, visibility 0.8s ease;
+            transition: opacity 1s ease, visibility 1s ease;
         }
         .loading-screen.hidden {
             opacity: 0;
@@ -76,9 +71,9 @@
             animation: typeIn 0.3s ease forwards;
         }
         .loading-text .line:nth-child(1) { animation-delay: 0.2s; }
-        .loading-text .line:nth-child(2) { animation-delay: 0.7s; }
-        .loading-text .line:nth-child(3) { animation-delay: 1.2s; }
-        .loading-text .line:nth-child(4) { animation-delay: 1.7s; color: var(--accent-pink); }
+        .loading-text .line:nth-child(2) { animation-delay: 0.6s; }
+        .loading-text .line:nth-child(3) { animation-delay: 1.0s; }
+        .loading-text .line:nth-child(4) { animation-delay: 1.4s; color: var(--accent-pink); }
         @keyframes typeIn { to { opacity: 1; } }
 
         .loading-bar {
@@ -93,11 +88,10 @@
             height: 100%;
             width: 0%;
             background: linear-gradient(90deg, var(--accent-pink), var(--accent-blue));
-            animation: loadFill 2s ease forwards;
+            animation: loadFill 1.8s ease forwards;
         }
         @keyframes loadFill {
             0% { width: 0%; }
-            60% { width: 70%; }
             100% { width: 100%; }
         }
 
@@ -113,6 +107,15 @@
             );
         }
 
+        /* ========== MAIN CONTENT WRAPPER ========== */
+        .main-content {
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        .main-content.visible {
+            opacity: 1;
+        }
+
         /* ========== HEADER ========== */
         .header {
             position: fixed;
@@ -124,11 +127,10 @@
             align-items: center;
             justify-content: space-between;
             padding: 0 40px;
-            background: rgba(244,243,239,0.85);
+            background: rgba(244,243,239,0.88);
             backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-light);
-            z-index: 1000;
-        }
+            z-index: 1000;}
         .header-logo {
             font-family: var(--font-display);
             font-size: 14px;
@@ -244,7 +246,6 @@
             0%,100%{transform:translate(-50%,-50%) scale(1);}
             50%{transform:translate(-50%,-50%) scale(1.1);}
         }
-
         .hero-content {
             position: relative;
             z-index: 2;
@@ -254,10 +255,7 @@
             max-width: 1100px;
             width: 100%;
         }
-        .hero-avatar-area {
-            flex-shrink: 0;
-            position: relative;
-        }
+        .hero-avatar-area { flex-shrink: 0; }
         .hero-avatar-ring {
             width: 280px; height: 280px;
             border-radius: 50%;
@@ -283,7 +281,6 @@
             border: 1px solid rgba(255,47,143,0.1);
         }
         @keyframes spinSlow { to { transform: rotate(360deg); } }
-
         .hero-avatar {
             width: 240px; height: 240px;
             border-radius: 50%;
@@ -294,13 +291,8 @@
             font-size: 100px;
             overflow: hidden;
         }
-        .hero-avatar img {
-            width: 100%; height: 100%;
-            object-fit: cover;
-        }
-
-        .hero-info {
-            flex: 1;}
+        .hero-avatar img { width: 100%; height: 100%; object-fit: cover; }
+        .hero-info { flex: 1; }
         .hero-badge {
             display: inline-block;
             font-family: var(--font-mono);
@@ -324,12 +316,14 @@
             font-size: 18px;
             font-weight: 500;
             color: var(--text-muted);
-            margin-bottom: 16px;letter-spacing: 1px;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
         }
         .hero-desc {
             font-size: 15px;
             color: var(--text-secondary);
-            line-height: 1.8;margin-bottom: 28px;
+            line-height: 1.8;
+            margin-bottom: 28px;
             max-width: 480px;
         }
         .hero-buttons {
@@ -351,9 +345,7 @@
             letter-spacing: 2px;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.3s;position: relative;
-            overflow: hidden;
-        }
+            transition: all 0.3s;}
         .btn-primary:hover {
             box-shadow: 0 0 25px var(--glow-pink);
             transform: translateY(-2px);
@@ -371,12 +363,12 @@
             letter-spacing: 2px;
             cursor: pointer;
             text-decoration: none;
-            transition: all 0.3s;}
+            transition: all 0.3s;
+        }
         .btn-secondary:hover {
             border-color: var(--accent-pink);
             color: var(--accent-pink);
         }
-
         .hero-tools {
             display: flex;
             gap: 10px;
@@ -389,7 +381,8 @@
             padding: 4px 10px;
             border: 1px solid var(--border-light);
             border-radius: 2px;
-            color: var(--text-muted);}
+            color: var(--text-muted);
+        }
 
         /* Corner decorations */
         .corner-decor {
@@ -446,7 +439,7 @@
             margin-left: 26px;
         }
 
-        /* ========== WORKS SECTION ========== */
+        /* ========== WORKS ========== */
         .works-categories {
             display: flex;
             gap: 8px;
@@ -473,7 +466,6 @@
             background: var(--accent-dark);
             color: #fff;border-color: var(--accent-dark);
         }
-
         .works-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
@@ -486,7 +478,6 @@
             overflow: hidden;
             cursor: pointer;
             transition: all 0.3s;
-            position: relative;
         }
         .work-card:hover {
             transform: translateY(-4px);
@@ -496,13 +487,10 @@
         .work-card-cover {
             width: 100%;
             height: 200px;
-            object-fit: cover;
             display: block;
             background: linear-gradient(135deg, var(--bg-secondary), #d8d5ce);
         }
-        .work-card-body {
-            padding: 18px;
-        }
+        .work-card-body { padding: 18px; }
         .work-card-id {
             font-family: var(--font-mono);
             font-size: 9px;
@@ -515,7 +503,6 @@
             font-size: 16px;
             font-weight: 600;
             margin-bottom: 6px;
-            color: var(--text-primary);
         }
         .work-card-meta {
             font-family: var(--font-mono);
@@ -538,7 +525,7 @@
             color: var(--accent-pink);
         }
 
-        /* ========== ABOUT SECTION ========== */
+        /* ========== ABOUT ========== */
         .about-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -603,8 +590,9 @@
             font-family: var(--font-mono);
             font-size: 10px;
             color: var(--text-muted);
-            width: 100px;
+            width: 110px;
             letter-spacing: 0.5px;
+            flex-shrink: 0;
         }
         .skill-bar {
             flex: 1;
@@ -615,8 +603,9 @@
         }
         .skill-bar-fill {
             height: 100%;
+            width: 0%;
             border-radius: 3px;
-            background: linear-gradient(90deg, var(--accent-pink), var(--accent-blue));transition: width 1s ease;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-blue));transition: width 1.2s ease;
         }
         .skill-percent {
             font-family: var(--font-mono);
@@ -624,9 +613,10 @@
             color: var(--text-muted);
             width: 32px;
             text-align: right;
+            flex-shrink: 0;
         }
 
-        /* ========== SERVICES SECTION ========== */
+        /* ========== SERVICES ========== */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -637,16 +627,13 @@
             border: 1px solid var(--border-light);
             border-radius: 6px;
             padding: 28px 24px;
-            transition: all 0.3s;
-            position: relative;
+            transition: all 0.3s;position: relative;
             overflow: hidden;
         }
         .service-card::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
+            top: 0; left: 0; right: 0;
             height: 3px;
             background: transparent;
             transition: background 0.3s;
@@ -658,10 +645,7 @@
             transform: translateY(-2px);
             box-shadow: 0 4px 20px rgba(0,0,0,0.06);
         }
-        .service-icon {
-            font-size: 28px;
-            margin-bottom: 14px;
-        }
+        .service-icon { font-size: 28px; margin-bottom: 14px; }
         .service-title {
             font-family: var(--font-heading);
             font-size: 16px;
@@ -680,7 +664,7 @@
             color: var(--accent-pink);
         }
 
-        /* ========== CONTACT SECTION ========== */
+        /* ========== CONTACT ========== */
         .contact-content {
             text-align: center;
             max-width: 600px;
@@ -759,12 +743,9 @@
             align-items: center;
             justify-content: center;
             padding: 30px;
-            opacity: 0;
-            transition: opacity 0.3s;
         }
         .modal-overlay.active {
             display: flex;
-            opacity: 1;
         }
         .modal {
             background: #fff;
@@ -773,18 +754,11 @@
             width: 100%;
             max-height: 88vh;
             overflow-y: auto;
-            position: relative;
-            transform: translateY(20px);
-            transition: transform 0.3s;
-        }
-        .modal-overlay.active .modal {
-            transform: translateY(0);
-        }
+            position: relative;}
         .modal-close {
-            position: sticky;
+            position: absolute;
             top: 12px;
-            float: right;
-            margin-right: 12px;
+            right: 12px;
             width: 36px; height: 36px;
             border-radius: 50%;
             border: 1px solid var(--border-light);
@@ -801,13 +775,10 @@
         .modal-cover {
             width: 100%;
             height: 320px;
-            object-fit: cover;
             display: block;
             background: linear-gradient(135deg, var(--bg-secondary), #d8d5ce);
         }
-        .modal-body {
-            padding: 32px;
-        }
+        .modal-body { padding: 32px; }
         .modal-header {
             display: flex;
             align-items: flex-start;
@@ -831,7 +802,7 @@
         }
         .modal-meta {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 16px;
             padding: 16px 0;
             border-top: 1px solid var(--border-light);border-bottom: 1px solid var(--border-light);
@@ -877,7 +848,7 @@
             color: var(--accent-pink);
         }
 
-        /* ========== ANIMATIONS ========== */
+        /* ========== FADE ANIMATION ========== */
         .fade-up {
             opacity: 0;
             transform: translateY(30px);
@@ -890,95 +861,52 @@
 
         /* ========== RESPONSIVE ========== */
         @media (max-width: 768px) {
-            .header {
-                padding: 0 20px;
-            }
+            .header { padding: 0 20px; }
             .header-nav { display: none; }
             .header-right { display: none; }
             .mobile-menu-btn { display: block; }
 
-            .hero {
-                padding: 100px 20px 60px;
-            }
+            .hero { padding: 100px 20px 60px; }
             .hero-content {
                 flex-direction: column;
                 text-align: center;
                 gap: 32px;
             }
-            .hero-avatar-ring {
-                width: 200px; height: 200px;}
-            .hero-avatar {
-                width: 170px; height: 170px;font-size: 70px;
-            }
+            .hero-avatar-ring { width: 200px; height: 200px; }
+            .hero-avatar { width: 170px; height: 170px; font-size: 70px; }
             .hero-info {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
             }
-            .hero-desc {
-                text-align: center;
-            }
-            .hero-buttons {
-                justify-content: center;
-            }
-            .hero-tools {
-                justify-content: center;
-            }
+            .hero-desc { text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .hero-tools { justify-content: center; }
 
-            .section {
-                padding: 60px 20px;
-            }
-            .works-grid {
-                grid-template-columns: 1fr;
-            }
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 32px;
-            }
-            .services-grid {
-                grid-template-columns: 1fr;
-            }
-            .modal {
-                max-height: 95vh;
-                border-radius: 6px;
-            }
-            .modal-overlay {
-                padding: 12px;
-            }
-            .modal-cover {
-                height: 200px;
-            }
-            .modal-body {
-                padding: 20px;
-            }
-            .modal-meta {
-                grid-template-columns: 1fr 1fr;
-            }
+            .section { padding: 60px 20px; }
+            .works-grid { grid-template-columns: 1fr; }
+            .about-content { grid-template-columns: 1fr; gap: 32px; }
+            .services-grid { grid-template-columns: 1fr; }
+
+            .modal-overlay { padding: 12px; }
+            .modal { max-height: 95vh; }
+            .modal-cover { height: 200px; }
+            .modal-body { padding: 20px; }
+            .modal-meta { grid-template-columns: 1fr 1fr; }
+
             .works-categories {
                 overflow-x: auto;
                 flex-wrap: nowrap;
                 padding-bottom: 8px;
                 -webkit-overflow-scrolling: touch;
             }
-            .works-cat-btn {
-                white-space: nowrap;
-                flex-shrink: 0;
-            }}
+            .works-cat-btn { white-space: nowrap; flex-shrink: 0; }
+        }
 
         @media (max-width: 480px) {
-            .hero-avatar-ring {
-                width: 160px; height: 160px;
-            }
-            .hero-avatar {
-                width: 136px; height: 136px;
-                font-size: 56px;
-            }
-            .hero-name {
-                font-size: 28px;
-            }
-            .about-stats {
-                grid-template-columns: 1fr 1fr;
-            }
+            .hero-avatar-ring { width: 160px; height: 160px; }
+            .hero-avatar { width: 136px; height: 136px; font-size: 56px; }
+            .hero-name { font-size: 28px; }
         }
     </style>
 </head>
@@ -1007,230 +935,225 @@
         <a href="#contact" onclick="closeMobileNav()">联系</a>
     </div>
 
-    <!-- HEADER -->
-    <header class="header">
-        <div class="header-logo">YYQ NEXUS</div>
-        <ul class="header-nav">
-            <li><a href="#works">作品</a></li>
-            <li><a href="#about">关于</a></li>
-            <li><a href="#services">服务</a></li>
-            <li><a href="#contact">联系</a></li>
-        </ul>
-        <div class="header-right">
-            <div class="status-dot"></div>
-            <span class="status-text">SYSTEM ONLINE</span>
-        </div>
-        <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-    </header>
+    <!-- MAIN CONTENT -->
+    <div class="main-content" id="mainContent">
 
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-bg-grid"></div>
-        <div class="hero-glow"></div>
-        <div class="corner-decor corner-tl"></div>
-        <div class="corner-decor corner-tr"></div>
-        <div class="corner-decor corner-bl"></div>
-        <div class="corner-decor corner-br"></div>
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header-logo">YYQ NEXUS</div>
+            <ul class="header-nav">
+                <li><a href="#works">作品</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="#services">服务</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+            <div class="header-right">
+                <div class="status-dot"></div>
+                <span class="status-text">SYSTEM ONLINE</span>
+            </div><button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </header>
 
-        <div class="hero-content">
-            <div class="hero-avatar-area">
-                <div class="hero-avatar-ring">
-                    <div class="hero-avatar">👩‍🎨</div>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-bg-grid"></div>
+            <div class="hero-glow"></div>
+            <div class="corner-decor corner-tl"></div>
+            <div class="corner-decor corner-tr"></div>
+            <div class="corner-decor corner-bl"></div>
+            <div class="corner-decor corner-br"></div>
+            <div class="hero-content">
+                <div class="hero-avatar-area">
+                    <div class="hero-avatar-ring">
+                        <div class="hero-avatar">👩‍🎨</div>
+                    </div>
+                </div>
+                <div class="hero-info">
+                    <span class="hero-badge">◈ AI VISUAL DESIGNER</span>
+                    <h1 class="hero-name">YYQ</h1>
+                    <p class="hero-title">AI 视觉设计师 / 游戏美术 / 创意开发者</p>
+                    <p class="hero-desc">专注于AI辅助视觉创作、游戏UI设计与品牌视觉系统。用技术与艺术的融合，创造独特的数字视觉体验。</p>
+                    <div class="hero-buttons">
+                        <a href="#works" class="btn-primary">查看作品</a>
+                        <a href="#contact" class="btn-secondary">联系我</a>
+                    </div><div class="hero-tools">
+                        <span class="hero-tool-tag">MIDJOURNEY</span>
+                        <span class="hero-tool-tag">PHOTOSHOP</span>
+                        <span class="hero-tool-tag">BLENDER</span>
+                        <span class="hero-tool-tag">FIGMA</span>
+                        <span class="hero-tool-tag">STABLE DIFFUSION</span>
+                    </div>
                 </div>
             </div>
-            <div class="hero-info">
-                <span class="hero-badge">◈ AI VISUAL DESIGNER</span>
-                <h1 class="hero-name">YYQ</h1>
-                <p class="hero-title">AI 视觉设计师 / 游戏美术 / 创意开发者</p>
-                <p class="hero-desc">专注于AI辅助视觉创作、游戏UI设计与品牌视觉系统。用技术与艺术的融合，创造独特的数字体验。</p>
-                <div class="hero-buttons">
-                    <a href="#works" class="btn-primary">查看作品</a>
-                    <a href="#contact" class="btn-secondary">联系我</a>
-                </div><div class="hero-tools">
-                    <span class="hero-tool-tag">MIDJOURNEY</span>
-                    <span class="hero-tool-tag">PHOTOSHOP</span>
-                    <span class="hero-tool-tag">BLENDER</span>
-                    <span class="hero-tool-tag">FIGMA</span>
-                    <span class="hero-tool-tag">STABLE DIFFUSION</span>
+        </section>
+
+        <!-- WORKS -->
+        <section class="section" id="works">
+            <div class="section-header fade-up">
+                <h2>作品展示</h2>
+                <p class="section-sub">PORTFOLIO WORKS ·探索我的创作项目</p>
+            </div>
+            <div class="works-categories fade-up">
+                <button class="works-cat-btn active" data-cat="all">全部</button>
+                <button class="works-cat-btn" data-cat="ai-art">AI 作品</button>
+                <button class="works-cat-btn" data-cat="game-ui">游戏 UI</button>
+                <button class="works-cat-btn" data-cat="brand">品牌设计</button>
+                <button class="works-cat-btn" data-cat="3d">3D 概念</button>
+            </div>
+            <div class="works-grid" id="worksGrid"></div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section" id="about">
+            <div class="section-header fade-up">
+                <h2>关于我</h2>
+                <p class="section-sub">ABOUT ME · 了解更多</p>
+            </div>
+            <div class="about-content fade-up">
+                <div class="about-text">
+                    <p>你好，我是 YYQ，一名专注于AI视觉创作的设计师。</p>
+                    <p>我擅长将AI工具与传统设计技能相结合，在角色概念设计、游戏界面、品牌视觉等领域进行跨界创作。我相信AI不是替代创意，而是放大创意的工具。</p>
+                    <p>工作之余，我热衷于探索各种AI生成工具的创作边界，不断尝试将新技术融入设计工作流，创造更具未来感的视觉体验。</p>
+                    <p>如果你正在寻找一位能将AI与设计完美结合的创作者，欢迎与我联系。</p>
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WORKS -->
-    <section class="section" id="works">
-        <div class="section-header fade-up">
-            <h2>作品展示</h2>
-            <p class="section-sub">PORTFOLIO WORKS ·探索我的创作项目</p>
-        </div>
-
-        <div class="works-categories fade-up">
-            <button class="works-cat-btn active" data-cat="all">全部</button>
-            <button class="works-cat-btn" data-cat="ai-art">AI 作品</button>
-            <button class="works-cat-btn" data-cat="game-ui">游戏 UI</button>
-            <button class="works-cat-btn" data-cat="brand">品牌设计</button>
-            <button class="works-cat-btn" data-cat="3d">3D 概念</button>
-        </div>
-
-        <div class="works-grid" id="worksGrid">
-            <!--动态生成 -->
-        </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-        <div class="section-header fade-up">
-            <h2>关于我</h2>
-            <p class="section-sub">ABOUT ME · 了解更多</p>
-        </div>
-
-        <div class="about-content fade-up">
-            <div class="about-text">
-                <p>你好，我是 YYQ，一名专注于AI视觉创作的设计师。</p>
-                <p>我擅长将AI工具与传统设计技能相结合，在角色概念设计、游戏界面、品牌视觉等领域进行跨界创作。我相信AI不是替代创意，而是放大创意的工具。</p>
-                <p>工作之余，我热衷于探索各种AI生成工具的创作边界，不断尝试将新技术融入设计工作流，创造更具未来感的视觉体验。</p>
-                <p>如果你正在寻找一位能将AI与设计完美结合的创作者，欢迎与我联系。</p>
-            </div>
-            <div class="about-data-panel">
-                <div class="about-data-title">STATUS PANEL</div>
-                <div class="about-stats">
-                    <div class="about-stat">
-                        <div class="about-stat-num">50+</div>
-                        <div class="about-stat-label">完成项目</div>
-                    </div>
-                    <div class="about-stat">
-                        <div class="about-stat-num">3+</div>
-                        <div class="about-stat-label">设计年限</div>
-                    </div>
-                    <div class="about-stat">
-                        <div class="about-stat-num">20+</div>
-                        <div class="about-stat-label">合作品牌</div>
-                    </div>
-                    <div class="about-stat">
-                        <div class="about-stat-num">10+</div>
-                        <div class="about-stat-label">AI工具</div>
-                    </div>
-                </div><div class="about-skills">
-                    <div class="skill-row">
-                        <span class="skill-name">Midjourney</span>
-                        <div class="skill-bar"><div class="skill-bar-fill" data-width="92%"></div></div>
+                <div class="about-data-panel">
+                    <div class="about-data-title">STATUS PANEL</div>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <div class="about-stat-num">50+</div>
+                            <div class="about-stat-label">完成项目</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-num">3+</div>
+                            <div class="about-stat-label">设计年限</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-num">20+</div>
+                            <div class="about-stat-label">合作品牌</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="about-stat-num">10+</div>
+                            <div class="about-stat-label">AI工具</div>
+                        </div>
+                    </div><div class="about-skills">
+                        <div class="skill-row">
+                            <span class="skill-name">Midjourney</span>
+                            <div class="skill-bar"><div class="skill-bar-fill" data-width="92%"></div></div>
                 <span class="skill-percent">92%</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-name">Photoshop</span>
-                        <div class="skill-bar"><div class="skill-bar-fill" data-width="88%"></div></div>
-                        <span class="skill-percent">88%</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-name">Figma</span>
-                        <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
-                        <span class="skill-percent">85%</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-name">Blender</span>
-                        <div class="skill-bar"><div class="skill-bar-fill" data-width="72%"></div></div>
-                        <span class="skill-percent">72%</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-name">ComfyUI</span>
-                        <div class="skill-bar"><div class="skill-bar-fill" data-width="80%"></div></div>
-                        <span class="skill-percent">80%</span>
-                    </div>
-                    <div class="skill-row">
-                        <span class="skill-name">After Effects</span>
-                        <div class="skill-bar"><div class="skill-bar-fill" data-width="65%"></div></div>
-                        <span class="skill-percent">65%</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-name">Photoshop</span>
+                            <div class="skill-bar"><div class="skill-bar-fill" data-width="88%"></div></div>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-name">Figma</span>
+                            <div class="skill-bar"><div class="skill-bar-fill" data-width="85%"></div></div>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-name">Blender</span>
+                            <div class="skill-bar"><div class="skill-bar-fill" data-width="72%"></div></div>
+                            <span class="skill-percent">72%</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-name">ComfyUI</span>
+                            <div class="skill-bar"><div class="skill-bar-fill" data-width="80%"></div></div>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-row">
+                            <span class="skill-name">After Effects</span>
+                            <div class="skill-bar"><div class="skill-bar-fill" data-width="65%"></div></div>
+                            <span class="skill-percent">65%</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- SERVICES -->
-    <section class="section" id="services">
-        <div class="section-header fade-up">
-            <h2>服务能力</h2>
-            <p class="section-sub">SERVICES · 我能为你提供的专业服务</p>
-        </div>
+        <!-- SERVICES -->
+        <section class="section" id="services">
+            <div class="section-header fade-up">
+                <h2>服务能力</h2>
+                <p class="section-sub">SERVICES · 我能为你提供的专业服务</p>
+            </div>
+            <div class="services-grid fade-up">
+                <div class="service-card">
+                    <div class="service-icon">🤖</div>
+                    <h3 class="service-title">AI 视觉创作</h3>
+                    <ul class="service-list">
+                        <li>AI角色概念设计</li>
+                        <li>AI场景/氛围图</li>
+                        <li>风格探索与迭代</li>
+                        <li>Prompt工程优化</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎮</div>
+                    <h3 class="service-title">游戏 UI 设计</h3>
+                    <ul class="service-list">
+                        <li>游戏界面系统设计</li>
+                        <li>HUD /图标设计</li>
+                        <li>交互原型制作</li>
+                        <li>UI动效设计</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3 class="service-title">品牌视觉设计</h3>
+                    <ul class="service-list">
+                        <li>Logo / VI设计</li>
+                        <li>品牌视觉系统</li>
+                        <li>营销物料设计</li>
+                        <li>社交媒体视觉</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🖥️</div>
+                    <h3 class="service-title">3D 视觉制作</h3>
+                    <ul class="service-list">
+                        <li>3D角色/道具建模</li>
+                        <li>场景搭建渲染</li>
+                        <li>产品可视化</li>
+                        <li>动态视觉</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📐</div>
+                    <h3 class="service-title">作品集定制</h3>
+                    <ul class="service-list">
+                        <li>个人作品集网站</li>
+                        <li>设计师简历包装</li>
+                        <li>作品展示排版</li>
+                        <li>视觉风格定制</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-        <div class="services-grid fade-up">
-            <div class="service-card">
-                <div class="service-icon">🤖</div>
-                <h3 class="service-title">AI 视觉创作</h3>
-                <ul class="service-list">
-                    <li>AI角色概念设计</li>
-                    <li>AI场景/氛围图</li>
-                    <li>风格探索与迭代</li>
-                    <li>Prompt工程优化</li>
-                </ul>
+        <!-- CONTACT -->
+        <section class="section" id="contact">
+            <div class="section-header fade-up">
+                <h2>联系我</h2>
+                <p class="section-sub">CONTACT · 一起创造点什么</p>
             </div>
-            <div class="service-card">
-                <div class="service-icon">🎮</div>
-                <h3 class="service-title">游戏 UI 设计</h3>
-                <ul class="service-list">
-                    <li>游戏界面系统设计</li>
-                    <li>HUD /图标设计</li>
-                    <li>交互原型制作</li>
-                    <li>UI动效设计</li>
-                </ul>
+            <div class="contact-content fade-up">
+                <h3>想一起合作？</h3>
+                <p>无论是项目合作、创意交流还是简单聊聊，<br>欢迎随时联系我。</p>
+                <a href="mailto:hello@yyq-design.com" class="contact-email">📧 hello@yyq-design.com</a>
+                <div class="contact-links">
+                    <a href="#" class="contact-link">GITHUB</a>
+                    <a href="#" class="contact-link">小红书</a>
+                    <a href="#" class="contact-link">ARTSTATION</a>
+                    <a href="#" class="contact-link">BEHANCE</a><a href="#" class="contact-link">BILIBILI</a>
+                </div>
             </div>
-            <div class="service-card">
-                <div class="service-icon">🎨</div>
-                <h3 class="service-title">品牌视觉设计</h3>
-                <ul class="service-list">
-                    <li>Logo / VI设计</li>
-                    <li>品牌视觉系统</li>
-                    <li>营销物料设计</li>
-                    <li>社交媒体视觉</li>
-                </ul>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">🖥️</div>
-                <h3 class="service-title">3D 视觉制作</h3>
-                <ul class="service-list">
-                    <li>3D角色/道具建模</li>
-                    <li>场景搭建渲染</li>
-                    <li>产品可视化</li>
-                    <li>动态视觉</li>
-                </ul>
-            </div><div class="service-card">
-                <div class="service-icon">📐</div>
-                <h3 class="service-title">作品集定制</h3>
-                <ul class="service-list">
-                    <li>个人作品集网站</li>
-                    <li>设计师简历包装</li>
-                    <li>作品展示排版</li>
-                    <li>视觉风格定制</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CONTACT -->
-    <section class="section" id="contact">
-        <div class="section-header fade-up">
-            <h2>联系我</h2>
-            <p class="section-sub">CONTACT · 一起创造点什么</p>
-        </div>
-
-        <div class="contact-content fade-up">
-            <h3>想一起合作？</h3>
-            <p>无论是项目合作、创意交流还是简单聊聊，<br>欢迎随时联系我。</p>
-            <a href="mailto:hello@yyq-design.com" class="contact-email">📧 hello@yyq-design.com</a>
-            <div class="contact-links">
-                <a href="#" class="contact-link">GITHUB</a>
-                <a href="#" class="contact-link">小红书</a>
-                <a href="#" class="contact-link">ARTSTATION</a>
-                <a href="#" class="contact-link">BEHANCE</a>
-                <a href="#" class="contact-link">BILIBILI</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer class="footer">
-        © 2024 YYQ NEXUS PORTFOLIO · DESIGNED WITH AI & PASSION
-    </footer>
+        <!-- FOOTER -->
+        <footer class="footer">
+            © 2024 YYQ NEXUS PORTFOLIO · DESIGNED WITH AI & PASSION
+        </footer>
+    </div>
 
     <!-- MODAL -->
     <div class="modal-overlay" id="modalOverlay">
@@ -1262,10 +1185,9 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT -->
     <script>
         // ========== PROJECT DATA ==========
-        const projects = [
+        var projects = [
             {
                 id: "A-01",
                 title: "AI角色概念设计",
@@ -1275,7 +1197,6 @@
                 tools: ["Midjourney", "Photoshop", "Blender"],
                 role: "概念设计 / 视觉指导",
                 description: "AI角色概念设计系列，探索未来感科幻女性角色设定。通过Midjourney生成初始概念，结合Photoshop精修细节，部分角色使用Blender进行3D辅助验证姿态与光影。",
-                cover: "assets/project-01.jpg",
                 color: "#ff2f8f"
             },
             {
@@ -1287,7 +1208,6 @@
                 tools: ["Figma", "After Effects", "Photoshop"],
                 role: "UI 设计师",
                 description: "赛博朋克风格游戏UI全套组件库设计，包含HUD、背包系统、技能树、对话框、地图界面等完整游戏模块，注重信息层级与视觉氛围的平衡。",
-                cover: "assets/project-02.jpg",
                 color: "#00e5ff"
             },
             {
@@ -1299,7 +1219,6 @@
                 tools: ["Midjourney", "Stable Diffusion", "Photoshop"],
                 role: "概念美术",
                 description: "奇幻游戏武器概念设计集，涵盖魔法剑、元素弓、暗黑法杖等多种类型。通过AI生成多方案快速探索，再进行手绘细化与材质表现优化。",
-                cover: "assets/project-03.jpg",
                 color: "#764ba2"
             },
             {
@@ -1311,7 +1230,6 @@
                 tools: ["Illustrator", "Photoshop", "Figma"],
                 role: "品牌设计师",
                 description: "为科技品牌NOVA设计完整视觉识别系统，包含Logo设计、色彩体系、字体规范、名片、包装及线上线下应用规范。",
-                cover: "assets/project-04.jpg",
                 color: "#43e97b"
             },
             {
@@ -1323,7 +1241,6 @@
                 tools: ["Blender", "Substance Painter", "Photoshop"],
                 role: "3D 美术",
                 description: "末世题材游戏场景3D制作，包含废墟城市街道、破损建筑、植被入侵等元素。注重氛围灯光与后期合成的电影感表现。",
-                cover: "assets/project-05.jpg",
                 color: "#f5576c"
             },
             {
@@ -1335,7 +1252,6 @@
                 tools: ["Figma", "Photoshop", "Spine"],
                 role: "UI/UX 设计师",
                 description: "二次元风格手游全套界面设计，包括主界面、角色详情、抽卡系统、战斗HUD、社交系统等核心功能模块。",
-                cover: "assets/project-06.jpg",
                 color: "#fa709a"
             },
             {
@@ -1347,7 +1263,6 @@
                 tools: ["Midjourney", "ComfyUI", "Lightroom"],
                 role: "创意总监",
                 description: "AI生成时尚概念造型系列，探索虚拟时装与未来主义穿搭风格。结合不同文化元素与科幻美学，创造前卫的数字时尚视觉。",
-                cover: "assets/project-07.jpg",
                 color: "#667eea"
             },
             {
@@ -1359,87 +1274,60 @@
                 tools: ["Blender", "KeyShot", "Photoshop"],
                 role: "概念 / 3D美术",
                 description: "科幻题材载具概念设计系列，包含飞行器、双足机甲、悬浮摩托等多种交通工具设定，注重功能逻辑与视觉冲击力的统一。",
-                cover: "assets/project-08.jpg",
                 color: "#4facfe"
             }
         ];
 
-        // ========== STATE ==========
-        let currentCat = 'all';
+        // ========== DOM ELEMENTS ==========
+        var loadingScreen = document.getElementById('loadingScreen');
+        var mainContent = document.getElementById('mainContent');
+        var worksGrid = document.getElementById('worksGrid');
+        var modalOverlay = document.getElementById('modalOverlay');
+        var modalClose = document.getElementById('modalClose');
+        var mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        var mobileNav = document.getElementById('mobileNav');
+        var mobileNavClose = document.getElementById('mobileNavClose');
 
-        // ========== DOM ==========
-        const loadingScreen = document.getElementById('loadingScreen');
-        const worksGrid = document.getElementById('worksGrid');
-        const modalOverlay = document.getElementById('modalOverlay');
-        const modalClose = document.getElementById('modalClose');
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const mobileNav = document.getElementById('mobileNav');
-        const mobileNavClose = document.getElementById('mobileNavClose');
-
-        // ========== LOADING ==========
-        setTimeout(function() {
-            loadingScreen.classList.add('hidden');
-        }, 2600);
+        // ========== LOADING -> SHOW CONTENT ==========
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                loadingScreen.classList.add('hidden');
+                setTimeout(function() {
+                    mainContent.classList.add('visible');initScrollAnimations();
+                }, 300);
+            }, 2200);
+        });
 
         // ========== RENDER WORKS ==========
         function renderWorks(cat) {
-            const filtered = cat === 'all' ? projects : projects.filter(p => p.category === cat);
+            var filtered = cat === 'all' ? projects : projects.filter(function(p) { return p.category === cat; });
             worksGrid.innerHTML = '';
             filtered.forEach(function(p) {
-                const card = document.createElement('div');
-                card.className = 'work-card fade-up visible';
-                card.innerHTML = `
-                    <div class="work-card-cover" style="background: linear-gradient(135deg, 
-p
-.
-c
-o
-l
-o
-r
-22
-,
-p.color22,{p.color}44);"></div>
-                    <div class="work-card-body">
-                        <div class="work-card-id">${p.id}</div>
-                        <div class="work-card-title">${p.title}</div>
-                        <div class="work-card-meta">
-p
-.
-c
-a
-t
-e
-g
-o
-r
-y
-L
-a
-b
-e
-l
-⋅
-p.categoryLabel⋅{p.year}</div>
-                        <div class="work-card-tags">
-                            {p.tools.slice(0,3).map(t => `<span class="work-card-tag">{t}</span>`).join('')}
-                        </div>
-                    </div>
-                `;
+                var card = document.createElement('div');
+                card.className = 'work-card';
+                card.innerHTML =
+                    '<div class="work-card-cover" style="background: linear-gradient(135deg, ' + p.color + '22, ' + p.color + '55);"></div>' +
+                    '<div class="work-card-body">' +
+                    '<div class="work-card-id">' + p.id + '</div>' +
+                    '<div class="work-card-title">' + p.title + '</div>' +
+                    '<div class="work-card-meta">' + p.categoryLabel + ' · ' + p.year + '</div>' +
+                    '<div class="work-card-tags">' +
+                    p.tools.map(function(t) { return '<span class="work-card-tag">' + t + '</span>'; }).join('') +
+                    '</div></div>';
                 card.addEventListener('click', function() { openModal(p); });
                 worksGrid.appendChild(card);
             });
         }
 
         // ========== CATEGORY FILTER ==========
-        document.querySelectorAll('.works-cat-btn').forEach(function(btn) {
-            btn.addEventListener('click', function() {
-                document.querySelectorAll('.works-cat-btn').forEach(b => b.classList.remove('active'));
+        var catBtns = document.querySelectorAll('.works-cat-btn');
+        for (var i = 0; i < catBtns.length; i++) {
+            catBtns[i].addEventListener('click', function() {
+                for (var j = 0; j < catBtns.length; j++) { catBtns[j].classList.remove('active'); }
                 this.classList.add('active');
-                currentCat = this.getAttribute('data-cat');
-                renderWorks(currentCat);
+                renderWorks(this.getAttribute('data-cat'));
             });
-        });
+        }
 
         // ========== MODAL ==========
         function openModal(project) {
@@ -1449,12 +1337,12 @@ p.categoryLabel⋅{p.year}</div>
             document.getElementById('modalYear').textContent = project.year;
             document.getElementById('modalRole').textContent = project.role;
             document.getElementById('modalDesc').textContent = project.description;
-            document.getElementById('modalCover').style.background = `linear-gradient(135deg, undefined{project.color}66)`;
+            document.getElementById('modalCover').style.background = 'linear-gradient(135deg, ' + project.color + '33, ' + project.color + '66)';
 
-            const toolsEl = document.getElementById('modalTools');
+            var toolsEl = document.getElementById('modalTools');
             toolsEl.innerHTML = '';
             project.tools.forEach(function(t) {
-                const tag = document.createElement('span');
+                var tag = document.createElement('span');
                 tag.className = 'modal-tool';
                 tag.textContent = t;
                 toolsEl.appendChild(tag);
@@ -1489,29 +1377,36 @@ p.categoryLabel⋅{p.year}</div>
         }
 
         // ========== SCROLL ANIMATIONS ==========
-        const fadeEls = document.querySelectorAll('.fade-up');
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-        fadeEls.forEach(function(el) { observer.observe(el); });
+        function initScrollAnimations() {
+            var fadeEls = document.querySelectorAll('.fade-up');
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
-        // ========== SKILL BARS ANIMATION ==========
-        const skillObserver = new IntersectionObserver(function(entries) {
-            entries.forEach(function(entry) {
-                if (entry.isIntersecting) {
-                    const bars = entry.target.querySelectorAll('.skill-bar-fill');
-                    bars.forEach(function(bar) {
-                        bar.style.width = bar.getAttribute('data-width');
+            for (var i = 0; i < fadeEls.length; i++) {
+                observer.observe(fadeEls[i]);
+            }
+
+            // Skill bars
+            var aboutPanel = document.querySelector('.about-data-panel');
+            if (aboutPanel) {
+                var skillObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            var bars = entry.target.querySelectorAll('.skill-bar-fill');
+                            for (var j = 0; j < bars.length; j++) {
+                                bars[j].style.width = bars[j].getAttribute('data-width');
+                            }
+                        }
                     });
-                }
-            });
-        }, { threshold: 0.3 });
-        const aboutPanel = document.querySelector('.about-data-panel');
-        if (aboutPanel) skillObserver.observe(aboutPanel);
+                }, { threshold: 0.3});
+                skillObserver.observe(aboutPanel);
+            }
+        }
 
         // ========== INIT ==========
         renderWorks('all');
